@@ -1,23 +1,30 @@
 - name: Configure the P1 Amazon Linux EC2 instance
   hosts: all
   become: true
-  gather_facts: true
 
   tasks:
-    - name: Verify Ansible connectivity
-      ansible.builtin.ping:
-
-    - name: Install baseline packages
+    - name: Install packages
       ansible.builtin.dnf:
-        name:
-          - curl
-          - git
-          - jq
+        name: [git, jq, nginx]
         state: present
 
-    - name: Display operating system information
-      ansible.builtin.debug:
-        msg: >-
-          Configured {{ ansible_facts.distribution }}
-          {{ ansible_facts.distribution_version }}
-          on {{ inventory_hostname }}
+    - name: Create application user
+      ansible.builtin.user:
+        name: appuser
+        shell: /sbin/nologin
+
+    - name: Publish a test page
+      ansible.builtin.copy:
+        content: "Hello from aws-terraform-lab\n"
+        dest: /usr/share/nginx/html/index.html
+        mode: "0644"
+
+    - name: Start and enable nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Verify the web server
+      ansible.builtin.uri:
+        url: http://localhost
