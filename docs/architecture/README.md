@@ -1,28 +1,79 @@
-
 # Architecture Documentation
 
-This directory contains architecture diagrams for the AWS
-Terraform Lab.
+This directory contains architecture diagrams for the AWS Terraform Lab.
 
-## Phase 1 - Basic EC2 Provisioning
+## Phase 1 — Basic EC2 Provisioning
 
-File: `phase-1-basic-vm.mmd`
+Source diagram: [`phase-1-basic-vm.mmd`](./phase-1-basic-vm.mmd)
 
-Demonstrates the interaction between:
+```mermaid
+flowchart TB
+    subgraph DEV["Development Environment"]
+        A["Developer"]
+        B["DevPod"]
+        C["mise"]
+        D["Terraform"]
+        E["Ansible"]
+        A --> B
+        B --> C
+        C --> D
+        C --> E
+    end
 
-- DevPod development environment.
-- Terraform.
-- AWS default VPC.
-- EC2.
-- IAM instance profile.
-- AWS Systems Manager.
-- Ansible.
+    subgraph AWS["AWS - ap-south-1"]
+        F["Default VPC"]
+        G["Default Subnet"]
+        H["Security Group"]
+        I["IAM Role"]
+        J["Instance Profile"]
+        K["EC2 - Amazon Linux 2023"]
+        L["Systems Manager"]
+        M["SSM Agent"]
 
-## Architecture conventions
+        F --> G
+        H --> K
+        I --> J
+        J --> K
+        G --> K
+        K --> M
+        M <--> L
+    end
 
-- Terraform provisions AWS infrastructure.
-- Ansible configures the operating system.
+    D --> F
+    D --> G
+    D --> H
+    D --> I
+    D --> K
+    E --> L
+    E --> K
+
+    subgraph CONFIG["Configuration and Verification"]
+        N["Install Packages"]
+        O["Create Application User"]
+        P["Install Web Server"]
+        Q["Verify Service"]
+        N --> O --> P --> Q
+    end
+
+    K --> N
+```
+
+> **Note:** In addition to the components shown above, the Phase 1 Terraform implementation in [`01-basic-vm/terraform/`](../../01-basic-vm/terraform/) provisions an encrypted, private S3 bucket (`s3.tf`) with a 1-day lifecycle expiration rule to stage Ansible SSM file transfers, and the development environment uses the repository's `.devcontainer/` configuration with the AWS Session Manager Plugin pre-installed.
+
+### Components Shown
+
+- Development environment (`DevPod` / Dev Container, `mise`, Terraform, Ansible)
+- AWS default VPC and selected default subnet in `ap-south-1`
+- Outbound-only security group
+- IAM role (`AmazonSSMManagedInstanceCore`) and instance profile
+- EC2 instance running Amazon Linux 2023 with SSM Agent
+- AWS Systems Manager for remote access and Ansible transport
+- Configuration and verification flow (`git`, `jq`, `nginx`, `appuser`, HTTP verification)
+
+## Architecture Conventions
+
+- Terraform provisions AWS infrastructure declaratively.
+- Ansible configures the operating system idempotently.
 - AWS Systems Manager provides instance management access.
 - No SSH access from the public internet is required.
 - Temporary resources are destroyed after verification.
-
