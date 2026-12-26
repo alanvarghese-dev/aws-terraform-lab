@@ -1,10 +1,6 @@
-
-[settings]
-idiomatic_version_file_enable_tools = ["terraform"]
-
 [tools]
-ansible = "latest"
-aws-cli = "latest"
+terraform = "1.17"
+aws-cli = "2"
 python = "latest"
-terraform = "latest"
 uv = "latest"
+"pipx:ansible-core" = { version = "latest", uvx_args = "--with boto3 --with botocore" }
