@@ -15,7 +15,7 @@ data "aws_subnets" "default" {
 }
 
 data "aws_subnet" "selected" {
-  id = data.aws_subnets.default.ids[0]
+  id = sort(data.aws_subnets.default.ids)[0]
 }
 
 data "aws_ssm_parameter" "amazon_linux_2023" {
