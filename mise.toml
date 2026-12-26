@@ -1,0 +1,10 @@
+
+[settings]
+idiomatic_version_file_enable_tools = ["terraform"]
+
+[tools]
+ansible = "latest"
+aws-cli = "latest"
+python = "latest"
+terraform = "latest"
+uv = "latest"

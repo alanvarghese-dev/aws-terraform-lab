@@ -1,0 +1,23 @@
+- name: Configure the P1 Amazon Linux EC2 instance
+  hosts: all
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Verify Ansible connectivity
+      ansible.builtin.ping:
+
+    - name: Install baseline packages
+      ansible.builtin.dnf:
+        name:
+          - curl
+          - git
+          - jq
+        state: present
+
+    - name: Display operating system information
+      ansible.builtin.debug:
+        msg: >-
+          Configured {{ ansible_facts.distribution }}
+          {{ ansible_facts.distribution_version }}
+          on {{ inventory_hostname }}

@@ -1,0 +1,82 @@
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform variable files
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Terraform CLI configuration
+.terraformrc
+terraform.rc
+
+# AWS credentials and configuration
+.aws/
+**/credentials
+**/config
+*.pem
+*.key
+
+# SSH keys and certificates
+*.pub
+*.crt
+*.p12
+*.pfx
+
+# Ansible
+*.retry
+ansible.log
+.vault_pass
+vault-password-file
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets/
+**/secrets/*.yaml
+**/secrets/*.yml
+
+# Kubernetes credentials
+kubeconfig
+kubeconfig.*
+**/*kubeconfig*
+
+# Logs
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/
+.cache/
+
+# Terraform saved plans
+*.tfplan
+*.plan
