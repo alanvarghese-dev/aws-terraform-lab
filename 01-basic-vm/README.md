@@ -208,4 +208,21 @@ Run the instance only during the lab exercise and destroy it when finished. Befo
 - Public IPv4 address charges (enabled via `associate_public_ip_address = true`).
 - Minimal S3 request/storage charges for the temporary Ansible SSM transfer bucket (objects expire after 1 day).
 
+## Screenshots
+
+Captured screenshots for Phase 01 are stored in [`docs/screenshots/01-basic-vm/`](../docs/screenshots/01-basic-vm/):
+
+- `screenshot-2026-12-23_16-32-38-alacritty.png`
+- `screenshot-2026-12-23_16-42-35-firefox-developer-editio.png`
+- `screenshot-2026-12-23_16-43-05-firefox-developer-editio.png`
+- `screenshot-2026-12-23_16-43-30-firefox-developer-editio.png`
+- `screenshot-2026-12-27_02-29-20-alacritty.png`
+- `screenshot-2026-12-27_02-31-00-alacritty.png`
+- `screenshot-2026-12-27_02-31-30-alacritty.png`
+- `screenshot-2026-12-27_02-32-41-firefox-developer-editio.png`
+
+## Next Phase
+
+Continue with [Phase 02 — Terraform Modules and Ansible Roles](../02-terraform-modules/README.md).
+
 

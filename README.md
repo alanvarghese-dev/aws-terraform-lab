@@ -39,8 +39,8 @@ A hands-on cloud and platform engineering learning repository focused on AWS inf
 
 | Phase | Project | Status |
 | --- | --- | --- |
-| 01 | [Basic EC2 with Terraform and Ansible](./01-basic-vm/README.md) | Completed |
-| 02 | Terraform Modules and Ansible Roles | ⏳ Planned |
+| 01 | [Basic EC2 with Terraform and Ansible](./01-basic-vm/README.md) | 🚧 In progress (code & screenshots added) |
+| 02 | [Terraform Modules and Ansible Roles](./02-terraform-modules/README.md) | 🚧 In progress (modules & roles implemented) |
 | 03 | EKS Provisioning with Terraform | ⏳ Planned |
 | 04 | Kubernetes Infrastructure | ⏳ Planned |
 | 05 | FluxCD GitOps | ⏳ Planned |
@@ -55,23 +55,35 @@ A hands-on cloud and platform engineering learning repository focused on AWS inf
 ```text
 .
 ├── .devcontainer/
-│   ├── Dockerfile              # Ubuntu 26.04 base image with mise and SSM plugin
-│   └── devcontainer.json       # Runs `mise trust && mise install` on creation
+│   ├── Dockerfile                  # Ubuntu 26.04 base image with mise and SSM plugin
+│   └── devcontainer.json           # Runs `mise trust && mise install` on creation
 ├── 01-basic-vm/
-│   ├── README.md               # Phase 01 guide and runbook
-│   ├── ansible/                # Dynamic EC2 inventory, SSM vars, and playbook
-│   └── terraform/              # EC2, IAM, security group, and S3 transfer bucket
+│   ├── README.md                   # Phase 01 guide and runbook
+│   ├── ansible/                    # Dynamic EC2 inventory, SSM vars, and playbook
+│   └── terraform/                  # Flat EC2, IAM, security group, and S3 transfer bucket
+├── 02-terraform-modules/
+│   ├── README.md                   # Phase 02 guide and runbook
+│   ├── ansible/
+│   │   ├── inventory/              # Dynamic EC2 inventory and SSM group_vars
+│   │   ├── playbooks/site.yml      # Role-based playbook
+│   │   └── roles/                  # Reusable roles: common, packages, webserver
+│   └── terraform/
+│       ├── main.tf                 # Root composition calling local modules
+│       ├── s3.tf                   # Temporary Ansible SSM transfer bucket
+│       └── modules/                # Local modules: networking, security, compute
 ├── docs/
-│   └── architecture/
-│       ├── README.md           # Architecture documentation index
-│       └── phase-1-basic-vm.mmd # Phase 01 Mermaid diagram
+│   ├── architecture/
+│   │   ├── README.md               # Architecture documentation (Phase 01 & Phase 02)
+│   │   └── phase-1-basic-vm.mmd    # Phase 01 Mermaid diagram
+│   └── screenshots/
+│       └── 01-basic-vm/            # Captured screenshots for Phase 01
 ├── .editorconfig
 ├── .gitignore
-├── mise.toml                   # Pinned CLI tools (terraform, aws-cli, python, uv, ansible-core)
+├── mise.toml                       # Pinned CLI tools (terraform, aws-cli, python, uv, ansible-core)
 └── README.md
 ```
 
-Future phase directories (`02-terraform-modules/` through `10-onboarding/`) will be added as implementation begins.
+Future phase directories (`03-eks-terraform/` through `10-onboarding/`) will be added as implementation begins.
 
 ## Development Environment
 
@@ -106,8 +118,9 @@ Tools installed by [`mise.toml`](./mise.toml):
 ## Getting Started
 
 1. Configure AWS credentials locally (never commit credentials or `.tfvars` files).
-2. Follow the Phase 01 guide: [01-basic-vm/README.md](./01-basic-vm/README.md).
-3. Review the architecture notes: [docs/architecture/README.md](./docs/architecture/README.md).
+2. Start with Phase 01: [01-basic-vm/README.md](./01-basic-vm/README.md).
+3. Move on to the modularized Phase 02: [02-terraform-modules/README.md](./02-terraform-modules/README.md).
+4. Review the architecture documentation: [docs/architecture/README.md](./docs/architecture/README.md).
 
 ## Project Principles
 

@@ -70,6 +70,45 @@ flowchart TB
 - AWS Systems Manager for remote access and Ansible transport
 - Configuration and verification flow (`git`, `jq`, `nginx`, `appuser`, HTTP verification)
 
+## Phase 2 — Terraform Modules and Ansible Roles
+
+Implementation: [`02-terraform-modules/`](../../02-terraform-modules/)
+
+Phase 2 keeps the same zero-SSH, SSM-only architecture as Phase 1 while decomposing Terraform into local modules (`networking`, `security`, `compute`) and Ansible into reusable roles (`common`, `packages`, `webserver`).
+
+```mermaid
+flowchart TB
+    subgraph TF["02-terraform-modules/terraform"]
+        ROOT["main.tf (Root, P2 tags)"]
+        NET["modules/networking"]
+        SEC["modules/security (SG + SSM IAM)"]
+        CMP["modules/compute (AL2023 EC2)"]
+        S3["s3.tf (SSM Transfer Bucket)"]
+
+        ROOT --> NET
+        ROOT --> SEC
+        ROOT --> CMP
+        ROOT --> S3
+        NET -->|"vpc_id"| SEC
+        NET -->|"subnet_id"| CMP
+        SEC -->|"security_group_id, instance_profile_name"| CMP
+    end
+
+    subgraph ANS["02-terraform-modules/ansible"]
+        INV["inventory/aws_ec2.yml (Tag: Phase=P2)"]
+        SITE["playbooks/site.yml"]
+        R1["Role: common"]
+        R2["Role: packages"]
+        R3["Role: webserver (/ + /health)"]
+
+        INV --> SITE
+        SITE --> R1 --> R2 --> R3
+    end
+
+    CMP -->|"Tags + SSM Agent"| INV
+    S3 -.->|"ANSIBLE_SSM_BUCKET"| SITE
+```
+
 ## Architecture Conventions
 
 - Terraform provisions AWS infrastructure declaratively.
