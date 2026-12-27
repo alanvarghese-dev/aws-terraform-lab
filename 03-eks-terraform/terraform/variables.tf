@@ -16,4 +16,16 @@ variable "environment" {
   default     = "p3"
 }
 
+variable "cluster_version" {
+  type    = string
+  default = "1.36"
+}
 
+variable "allowed_cidrs" {
+  description = "Public IPs allowed to reach the Kubernetes API."
+  type        = list(string)
+  validation {
+    condition     = length(var.allowed_cidrs) > 0 && !contains(var.allowed_cidrs, "0.0.0.0/0")
+    error_message = "Give specific IPs; do not open the API to everyone."
+  }
+}
