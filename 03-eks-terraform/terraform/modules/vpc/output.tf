@@ -1,0 +1,4 @@
+output "public_subnet_ids" {
+  value      = aws_subnet.public[*].id
+  depends_on = [aws_route_table_association.public] # routes ready before nodes
+}
