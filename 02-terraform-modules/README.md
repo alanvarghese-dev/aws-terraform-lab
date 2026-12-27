@@ -195,6 +195,18 @@ terraform destroy
 
 See [`docs/architecture/README.md`](../docs/architecture/README.md) for the Phase 02 module and role flow diagram.
 
-## Lessons Learned
+## Screenshots
 
-To be completed after full end-to-end verification.
+Captured screenshots for Phase 02 are stored in [`docs/screenshots/02-terraform-modules/`](../docs/screenshots/02-terraform-modules/):
+
+- `screenshot-2026-12-27_20-20-17-alacritty.png`
+- `screenshot-2026-12-27_20-20-34-alacritty.png`
+- `screenshot-2026-12-27_21-07-14-alacritty.png`
+- `screenshot-2026-12-27_23-51-54-alacritty.png`
+- `screenshot-2026-12-27_23-54-29-alacritty.png`
+- `screenshot-2026-12-28_00-00-27-firefox-developer-editio.png`
+- `screenshot-2026-12-28_00-01-08-firefox-developer-editio.png`
+- `screenshot-2026-12-28_00-01-26-alacritty.png`
+- `screenshot-2026-12-28_00-02-27-alacritty.png`
+- `screenshot-2026-12-28_00-04-25-alacritty.png`
+

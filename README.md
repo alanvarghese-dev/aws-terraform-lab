@@ -24,10 +24,10 @@ A hands-on cloud and platform engineering learning repository focused on AWS inf
 | Tool Version Management | [mise](https://mise.jdx.run/) | Active |
 | Development Environment | Dev Container (Ubuntu 26.04 + AWS Session Manager Plugin) | Active |
 | Python Packaging | Python & `uv` | Active |
+| Managed Kubernetes | Amazon EKS (`1.36` default in Phase 03) | Active |
+| Kubernetes CLI | `kubectl` | Active |
+| Package Management | Helm | Active (tooling pinned) |
 | Containers | Docker | Planned |
-| Orchestration | Kubernetes | Planned |
-| Managed Kubernetes | Amazon EKS | Planned |
-| Package Management | Helm | Planned |
 | GitOps | FluxCD | Planned |
 | Database | PostgreSQL | Planned |
 | Database Operator | CloudNativePG | Planned |
@@ -40,8 +40,8 @@ A hands-on cloud and platform engineering learning repository focused on AWS inf
 | Phase | Project | Status |
 | --- | --- | --- |
 | 01 | [Basic EC2 with Terraform and Ansible](./01-basic-vm/README.md) | 🚧 In progress (code & screenshots added) |
-| 02 | [Terraform Modules and Ansible Roles](./02-terraform-modules/README.md) | 🚧 In progress (modules & roles implemented) |
-| 03 | EKS Provisioning with Terraform | ⏳ Planned |
+| 02 | [Terraform Modules and Ansible Roles](./02-terraform-modules/README.md) | 🚧 In progress (code & screenshots added) |
+| 03 | [EKS Provisioning with Terraform](./03-eks-terraform/README.md) | 🚧 In progress (code & screenshots added) |
 | 04 | Kubernetes Infrastructure | ⏳ Planned |
 | 05 | FluxCD GitOps | ⏳ Planned |
 | 06 | CloudNativePG | ⏳ Planned |
@@ -71,19 +71,30 @@ A hands-on cloud and platform engineering learning repository focused on AWS inf
 │       ├── main.tf                 # Root composition calling local modules
 │       ├── s3.tf                   # Temporary Ansible SSM transfer bucket
 │       └── modules/                # Local modules: networking, security, compute
+├── 03-eks-terraform/
+│   ├── README.md                   # Phase 03 guide and runbook
+│   └── terraform/
+│       ├── main.tf                 # Root composition calling vpc and eks modules
+│       ├── output.tf               # cluster_name & kubeconfig_command outputs
+│       ├── provider.tf             # AWS provider with P3 default_tags
+│       ├── variables.tf            # Region, version, and validated allowed_cidrs
+│       ├── versions.tf             # Terraform & AWS provider constraints
+│       └── modules/                # Local modules: vpc, eks
 ├── docs/
 │   ├── architecture/
-│   │   ├── README.md               # Architecture documentation (Phase 01 & Phase 02)
+│   │   ├── README.md               # Architecture documentation (Phases 01–03)
 │   │   └── phase-1-basic-vm.mmd    # Phase 01 Mermaid diagram
 │   └── screenshots/
-│       └── 01-basic-vm/            # Captured screenshots for Phase 01
+│       ├── 01-basic-vm/            # Captured screenshots for Phase 01
+│       ├── 02-terraform-modules/   # Captured screenshots for Phase 02
+│       └── 03-eks-terraform/       # Captured screenshots for Phase 03
 ├── .editorconfig
 ├── .gitignore
-├── mise.toml                       # Pinned CLI tools (terraform, aws-cli, python, uv, ansible-core)
+├── mise.toml                       # Pinned CLI tools (terraform, aws-cli, python, uv, ansible-core, kubectl, helm)
 └── README.md
 ```
 
-Future phase directories (`03-eks-terraform/` through `10-onboarding/`) will be added as implementation begins.
+Future phase directories (`04-k8s-infrastructure/` through `10-onboarding/`) will be added as implementation begins.
 
 ## Development Environment
 
@@ -114,19 +125,22 @@ Tools installed by [`mise.toml`](./mise.toml):
 - `python = "latest"`
 - `uv = "latest"`
 - `pipx:ansible-core` (with `boto3` and `botocore[crt]`)
+- `kubectl = "latest"`
+- `helm = "latest"`
 
 ## Getting Started
 
 1. Configure AWS credentials locally (never commit credentials or `.tfvars` files).
-2. Start with Phase 01: [01-basic-vm/README.md](./01-basic-vm/README.md).
-3. Move on to the modularized Phase 02: [02-terraform-modules/README.md](./02-terraform-modules/README.md).
-4. Review the architecture documentation: [docs/architecture/README.md](./docs/architecture/README.md).
+2. Phase 01 — Single EC2 with SSM: [01-basic-vm/README.md](./01-basic-vm/README.md).
+3. Phase 02 — Modular Terraform & Ansible roles: [02-terraform-modules/README.md](./02-terraform-modules/README.md).
+4. Phase 03 — Amazon EKS cluster with Terraform: [03-eks-terraform/README.md](./03-eks-terraform/README.md).
+5. Review the architecture documentation: [docs/architecture/README.md](./docs/architecture/README.md).
 
 ## Project Principles
 
 - Infrastructure is provisioned declaratively with Terraform.
 - Configuration is repeatable and idempotent with Ansible.
 - Git is the source of truth for GitOps-managed resources.
-- Credentials, secrets, state files, plans, and local `.tfvars` files are never committed (see [`.gitignore`](./.gitignore)).
+- Credentials, secrets, kubeconfigs, state files, plans, and local `.tfvars` files are never committed (see [`.gitignore`](./.gitignore)).
 - Every deployment has a verification and cleanup procedure.
 - Implemented, verified, and planned work are clearly distinguished.

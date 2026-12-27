@@ -109,6 +109,51 @@ flowchart TB
     S3 -.->|"ANSIBLE_SSM_BUCKET"| SITE
 ```
 
+## Phase 3 — EKS Provisioning with Terraform
+
+Implementation: [`03-eks-terraform/`](../../03-eks-terraform/)
+
+Phase 3 provisions a dedicated VPC (public subnets across two AZs, no NAT Gateway) and an Amazon EKS cluster with API authentication mode, standard upgrade support, CIDR-restricted public API access, and a managed `AL2023_x86_64_STANDARD` node group.
+
+```mermaid
+flowchart TB
+    subgraph DEV["Developer Environment (mise)"]
+        TF["Terraform"]
+        KCTL["kubectl + Helm"]
+        AWSCLI["AWS CLI"]
+    end
+
+    subgraph TFROOT["03-eks-terraform/terraform"]
+        ROOT["main.tf (P3 tags, allowed_cidrs validation)"]
+        VPCMOD["modules/vpc"]
+        EKSMOD["modules/eks"]
+        ROOT --> VPCMOD
+        ROOT --> EKSMOD
+        VPCMOD -->|"public_subnet_ids (routes ready)"| EKSMOD
+    end
+
+    subgraph AWS["AWS - ap-south-1"]
+        VPC["VPC (10.30.0.0/16) + IGW"]
+        SUB["2 Public Subnets (2 AZs, elb=1)"]
+        RT["Public Route Table (0.0.0.0/0 -> IGW)"]
+        CP["EKS Control Plane (API auth, STANDARD)"]
+        NG["Managed Node Group (AL2023, t3.medium, 1-2)"]
+        IAM["Cluster & Node IAM Roles"]
+
+        VPC --> SUB
+        RT --> SUB
+        IAM --> CP
+        IAM --> NG
+        SUB --> CP
+        SUB --> NG
+        CP <-->|"Private endpoint"| NG
+    end
+
+    TF --> ROOT
+    AWSCLI -->|"update-kubeconfig"| KCTL
+    KCTL -->|"Public endpoint (allowed_cidrs)"| CP
+```
+
 ## Architecture Conventions
 
 - Terraform provisions AWS infrastructure declaratively.
