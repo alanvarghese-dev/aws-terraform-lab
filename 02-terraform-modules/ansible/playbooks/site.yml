@@ -1,0 +1,7 @@
+- name: Configure the P2 instance
+  hosts: all
+  become: true
+  roles:
+    - common
+    - packages
+    - webserver

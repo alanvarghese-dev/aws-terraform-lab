@@ -1,0 +1,4 @@
+- name: Create application user
+  ansible.builtin.user:
+    name: "{{ common_app_user }}"
+    shell: /sbin/nologin

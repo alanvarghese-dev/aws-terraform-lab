@@ -1,0 +1,30 @@
+- name: Install nginx
+  ansible.builtin.dnf:
+    name: nginx
+    state: present
+
+- name: Publish the page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /usr/share/nginx/html/index.html
+    mode: "0644"
+
+- name: Add the health endpoint
+  ansible.builtin.template:
+    src: health.conf.j2
+    dest: /etc/nginx/default.d/health.conf
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Start and enable nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Apply pending reloads before testing
+  ansible.builtin.meta: flush_handlers
+
+- name: Verify the health endpoint
+  ansible.builtin.uri:
+    url: http://localhost/health

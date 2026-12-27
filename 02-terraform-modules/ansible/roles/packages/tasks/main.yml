@@ -1,0 +1,4 @@
+- name: Install baseline packages
+  ansible.builtin.dnf:
+    name: "{{ packages_list }}"
+    state: present
