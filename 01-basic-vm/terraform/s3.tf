@@ -7,8 +7,8 @@ resource "aws_s3_bucket" "ansible_transfer" {
   force_destroy = true
 
   tags = {
-    Name      = "${var.project_name}-${var.environment}-ansible-transfer"
-    Purpose   = "Ansible SSM file transfer"
+    Name    = "${var.project_name}-${var.environment}-ansible-transfer"
+    Purpose = "Ansible SSM file transfer"
   }
 }
 
